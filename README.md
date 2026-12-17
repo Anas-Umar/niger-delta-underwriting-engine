@@ -1,22 +1,24 @@
 # Niger Delta Physical-Risk Underwriting Engine
 
+  [Spatial CV ROC-AUC](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FAnas-Umar%2Fniger-delta-underwriting-engine%2Fblob%2Fmain%2Fdocs%2Fniger_delta_exposed_infrastructure_index.html) 
+
 Reproducible, open-data physical-risk screening and spatial validation pipeline for energy infrastructure across Bayelsa, Rivers, and Delta States, Nigeria (2018–2025).
 
-Built on a **$0 software and data budget** using commercially cleared public datasets, explicit provenance checksums, and spatially cross-validated statistical testing—designed for infrastructure lenders, energy reinsurers, and parametric insurers.
+Built on a **\$0 software and data budget** using commercially cleared public datasets, explicit provenance checksums, and spatially cross-validated statistical testing—designed for infrastructure lenders, energy reinsurers, and parametric insurers.
 
 ## Key Verified Results (v1.2 · December 16, 2026)
 
-- **Scored Assets:** 599 physical OGIM v3.1 facilities (out of 1,288 regional features in the bounding box `4.8°E–7.6°E, 4.1°N–6.6°N`)
-  - Risk bands: **29 High** (≥ 70), **179 Elevated** (50–69), **189 Moderate** (30–49), **202 Low** (< 30) · Mean score: **39.04 / 100**
-- **Reference Incidents:** 6,618 cleaned NOSDRA Oil Spill Monitor records (filtered from 21,047 raw records, 2018–2025)
-- **River Proximity Skew:** Reported spills occur at a median distance of **648.6 m** from mapped HydroRIVERS reaches versus **841.2 m** for physical infrastructure (**41.3%** vs. **31.7%** within 500 m)
-- **Analysis B Spatial-Block Validation (25 km × 25 km grid, 89 blocks):**
-  - 5-fold spatial-block CV **ROC-AUC = 0.8353** (323 assets with ≥ 1 incident within 1 km; 276 controls)
-  - Log river distance (+1 SD): **OR = 0.5044** (95% CI: 0.3682–0.6543, statistically significant)
-  - 5 km facility density (+1 SD): **OR = 2.2089** (95% CI: 1.6897–3.1874, statistically significant)
-  - Strahler stream order (+1 SD): **OR = 0.9591** (95% CI: 0.7964–1.1796, not significant)
-- **Live Thermal Screening (5-day NASA FIRMS VIIRS NOAA-20):**
-  - **884** total detections → **478** masked as known OGIM flares (54.1%) → **406** non-flare anomalies → **2** physical assets flagged within 1 km
+* **Scored Assets:** 599 physical OGIM v3.1 facilities (out of 1,288 regional features in the bounding box `4.8°E–7.6°E, 4.1°N–6.6°N`)
+  * Risk bands: **29 High** (≥ 70), **179 Elevated** (50–69), **189 Moderate** (30–49), **202 Low** (< 30) · Mean score: **39.04 / 100**
+* **Reference Incidents:** 6,618 cleaned NOSDRA Oil Spill Monitor records (filtered from 21,047 raw records, 2018–2025)
+* **River Proximity Skew:** Reported spills occur at a median distance of **648.6 m** from mapped HydroRIVERS reaches versus **841.2 m** for physical infrastructure (**41.3%** vs. **31.7%** within 500 m)
+* **Analysis B Spatial-Block Validation (25 km × 25 km grid, 89 blocks):**
+  * 5-fold spatial-block CV **ROC-AUC = 0.8353** (323 assets with ≥ 1 incident within 1 km; 276 controls)
+  * Log river distance (+1 SD): **OR = 0.5044** (95% CI: 0.3682–0.6543, statistically significant)
+  * 5 km facility density (+1 SD): **OR = 2.2089** (95% CI: 1.6897–3.1874, statistically significant)
+  * Strahler stream order (+1 SD): **OR = 0.9591** (95% CI: 0.7964–1.1796, not significant)
+* **Live Thermal Screening (5-day NASA FIRMS VIIRS NOAA-20):**
+  * **884** total detections → **478** masked as known OGIM flares (54.1%) → **406** non-flare anomalies → **2** physical assets flagged within 1 km
 
 ## Repository Structure
 
@@ -40,7 +42,7 @@ niger-delta-underwriting-engine/
 ## Quick Start
 
 ```bash
-pip install geopandas pandas shapely scikit-learn
+pip install -r requirements.txt
 
 # 1. Ingest & QA NOSDRA (2018-2025) + OGIM v3.1
 python3 scripts/ingest_and_validate_data.py \
@@ -82,12 +84,13 @@ python3 scripts/analysis_b_logistic.py \
 
 ## Safety, Legal & Methodological Guardrails
 
-- **No operator attribution in public outputs:** Never name operators or allege liability/causation without formal legal review.
-- **No sensitive coordinates:** Do not publish coordinates of suspected illegal refining sites or anything that could endanger local communities.
-- **Upstream registry QA:** Some onshore pipeline rights-of-way appear under OGIM's `Offshore_Platforms` layer; manual QA flags must accompany automated scores.
-- **No unvalidated claims:** Do not market satellite spill-detection accuracy until human-audited precision and null-baseline criteria pass.
-- **Known limitation:** NOSDRA records carry reporting-access bias; river-proximity odds reflect *reported* incidents and should not be treated as causal failure rates without ground verification.
+* **No operator attribution in public outputs:** Never name operators or allege liability/causation without formal legal review.
+* **No sensitive coordinates:** Do not publish coordinates of suspected illegal refining sites or anything that could endanger local communities.
+* **Upstream registry QA:** Some onshore pipeline rights-of-way appear under OGIM's `Offshore_Platforms` layer; manual QA flags must accompany automated scores.
+* **No unvalidated claims:** Do not market satellite spill-detection accuracy until human-audited precision and null-baseline criteria pass.
+* **Known limitation:** NOSDRA records carry reporting-access bias; river-proximity odds reflect *reported* incidents and should not be treated as causal failure rates without ground verification.
 
-## Citation & Contact
+## Author & Contact
 
-Prepared as a reproducible open-data benchmark. For commercial pre-deal Asset & Corridor Stress Dossiers, open an issue or reach out via `[Your Contact / LinkedIn]`.
+**Anas Umar Aliyu**\
+For commercial pre-deal Asset & Corridor Stress Dossiers, reach out on [LinkedIn](https://www.linkedin.com/in/anas-umar-aliyu/) or open an issue on [GitHub](https://github.com/Anas-Umar/niger-delta-underwriting-engine).
